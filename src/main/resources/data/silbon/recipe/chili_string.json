@@ -1,1 +1,0 @@
-{"type":"minecraft:crafting_shaped","pattern":["SSS","CCC"],"key":{"S":"minecraft:string","C":"minecraft:red_dye"},"result":{"id":"minecraft:string","count":1,"components":{"minecraft:custom_name":"Chili String","minecraft:item_model":"minecraft:red_dye","minecraft:enchantment_glint_override":true}}}

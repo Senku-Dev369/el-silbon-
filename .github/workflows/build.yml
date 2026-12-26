@@ -17,3 +17,9 @@ jobs:
         with:
           name: el-silbon-jar
           path: build/libs/*.jar
+      - name: Server test
+        run: |
+          mkdir -p run && echo eula=true > run/eula.txt
+          SILBON_TEST=1 timeout 600 gradle runServer --no-daemon 2>&1 | tee server.log || true
+          grep -n "SILBONTEST\|ERROR\|Exception\|Parsing error\|Couldn't" server.log | head -60
+          grep -q "SILBONTEST DONE failures=0" server.log
