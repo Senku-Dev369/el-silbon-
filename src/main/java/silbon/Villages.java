@@ -17,7 +17,11 @@ public class Villages {
     private static final int REGION = 384;
     private static final AttachmentType<String> BUILT = AttachmentRegistry.createPersistent(Content.id("built"), Codec.STRING);
     private static final AttachmentType<String> HOME = AttachmentRegistry.createPersistent(Content.id("home"), Codec.STRING);
-    private static final Block[] WALLS = {Blocks.CYAN_TERRACOTTA, Blocks.PINK_TERRACOTTA, Blocks.YELLOW_TERRACOTTA, Blocks.WHITE_TERRACOTTA, Blocks.LIGHT_BLUE_TERRACOTTA, Blocks.LIME_TERRACOTTA};
+    private static final String[] WALLS = {"cyan_terracotta", "pink_terracotta", "yellow_terracotta", "white_terracotta", "light_blue_terracotta", "lime_terracotta"};
+
+    static Block vanilla(String id) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(id));
+    }
 
     static void init() { }
 
@@ -110,7 +114,7 @@ public class Villages {
         }
         int[][] spots = {{-17, -9}, {-7, -9}, {10, -9}, {-17, 9}, {-7, 9}, {10, 9}};
         for (int i = 0; i < spots.length; i++) {
-            house(level, cx + spots[i][0], y, cz + spots[i][1], WALLS[i], spots[i][1] < 0 ? 1 : -1);
+            house(level, cx + spots[i][0], y, cz + spots[i][1], vanilla(WALLS[i]), spots[i][1] < 0 ? 1 : -1);
         }
         well(level, cx + 5, y, cz + 5, false);
         bellTower(level, cx + 20, y, cz - 8);
@@ -168,7 +172,7 @@ public class Villages {
         for (int layer = 0; layer <= 3; layer++) {
             for (int dx = -1; dx <= 7; dx++) {
                 int reach = 4 - layer;
-                for (int dz = -reach; dz <= reach; dz++) set(level, x + dx, y + 4 + layer, z + dz, layer == 3 ? Blocks.RED_TERRACOTTA : Blocks.ORANGE_TERRACOTTA);
+                for (int dz = -reach; dz <= reach; dz++) set(level, x + dx, y + 4 + layer, z + dz, layer == 3 ? vanilla("red_terracotta") : vanilla("orange_terracotta"));
             }
         }
         // Dried chili hanging beside the door
@@ -184,8 +188,8 @@ public class Villages {
                 for (int dz = -2; dz <= 2; dz++) {
                     boolean corner = Math.abs(dx) == 2 && Math.abs(dz) == 2;
                     boolean wall = Math.abs(dx) == 2 || Math.abs(dz) == 2;
-                    if (h < 7 && wall || h < 10 && corner) set(level, x + dx, y + h, z + dz, Blocks.WHITE_CONCRETE);
-                    if (h == 10) set(level, x + dx, y + h, z + dz, Blocks.ORANGE_TERRACOTTA);
+                    if (h < 7 && wall || h < 10 && corner) set(level, x + dx, y + h, z + dz, vanilla("white_concrete"));
+                    if (h == 10) set(level, x + dx, y + h, z + dz, vanilla("orange_terracotta"));
                 }
             }
         }
@@ -217,7 +221,7 @@ public class Villages {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
                 if (dx != 0 || dz != 0) set(level, x + dx, y, z + dz, Blocks.COBBLESTONE_WALL);
-                set(level, x + dx, y + 3, z + dz, Blocks.ORANGE_TERRACOTTA);
+                set(level, x + dx, y + 3, z + dz, vanilla("orange_terracotta"));
             }
         }
         for (int h = 1; h < 3; h++) {
