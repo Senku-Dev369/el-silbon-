@@ -59,7 +59,7 @@ public class Puppet {
 
         // The cane stays in the right hand: it reaches forward, plants, and drags back.
         double a = Math.toRadians(right);
-        double handY = shY - 21.5 * Math.cos(a) - 1.7 * Math.sin(a), handZ = shZ - 21.5 * Math.sin(a) + 1.7 * Math.cos(a);
+        double handY = shY - 16.6 * Math.cos(a) - 1.7 * Math.sin(a), handZ = shZ - 16.6 * Math.sin(a) + 1.7 * Math.cos(a);
         if (sit) set(s, "cane", -15, 1, 6, 90, 0, S);
         else set(s, "cane", -7.6, handY, handZ, walking ? -16 - 12 * walk : -9, 0, S);
 

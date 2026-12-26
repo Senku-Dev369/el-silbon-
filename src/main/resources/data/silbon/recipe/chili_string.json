@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["SSS", "CCC"], "key": {"S": "minecraft:string", "C": "silbon:chili"}, "result": {"id": "silbon:chili_string", "count": 2}}

@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "silbon:chili_string", "functions": [{"function": "minecraft:set_count", "count": 1}]}]}]}

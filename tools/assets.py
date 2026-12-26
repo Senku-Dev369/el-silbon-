@@ -82,6 +82,7 @@ for side,n in ((1,'l'),(-1,'r')):
     for k in range(4): arm.append(bx(5.8+k*.8,13+(k%2),.2,6.3+k*.8,18,.7,'bone'))
     if n=='r':
         arm+=[bx(6.6,21,1,8,22.5,2.4,'wood')]
+    arm=[(a,43-(43-b)*.78,c,d_,43-(43-e)*.78,f,m) for a,b,c,d_,e,f,m in arm]
     model('arm'+n,(7.4*side,43,0),arm)
     model('thigh'+n,(3*side,27,0),[bx(1.2,14,-2,4.8,27.5,2,'pants')])
     shin=[bx(1.5,5,-1.7,4.5,14.3,1.7,'pants'),bx(2.3,1,-.7,3.7,6,.7,'bone'),bx(1.6,0,-1.4,4.4,1.4,4,'bone')]+[bx(1.6+k*1,0,4,2.2+k,1,5.6,'bone') for k in range(3)]
